@@ -1,0 +1,7 @@
+PROGRAM ErrTest
+    INTEGER A;
+    INTEGER A;
+    B = 10 / 0;
+    A = "invalid";
+    A = 5
+END
