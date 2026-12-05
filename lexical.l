@@ -194,7 +194,9 @@ STR_CONST   \"[^\n"]*\"
     }
     col_num += yyleng;
     copy_token_str(yylval.str, yytext, sizeof(yylval.str));
-    symtab_insert_if_absent(yytext, KIND_IDF, TYPE_UNDEFINED, "", "GLOBAL");
+    if (symtab_lookup_global(yytext) == NULL) {
+        symtab_insert(yytext, KIND_IDF, TYPE_UNDEFINED, "", 1, 0, 0, "GLOBAL");
+    }
     return TOK_IDF;
 }
 

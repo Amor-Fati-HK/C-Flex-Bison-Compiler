@@ -1,0 +1,35 @@
+% Calculating Func ;
+INTEGER ROUTINE Calc (X, Y)
+    INTEGER Res;
+    Res = X + Y;
+    Calc = Res
+ENDR
+
+PROGRAM MonProg
+    INTEGER A, B, R;
+    INTEGER TAB DIMENSION (20);
+    INTEGER MAT DIMENSION (30, 10);
+    CHARACTER C*20;
+    LOGICAL D;
+
+    WRITE ("Donner la valeur de A :");
+    READ (A);
+    B = 30;
+    MAT(5, 4) = 10;
+    A = MAT(5, 4) + (B * 5);
+    C = "L3";
+    D = TRUE;
+    R = CALL Calc (A, B);
+
+    IF (((A.EQ.(B+1)).OR.(D.EQ.TRUE))) THEN
+        A = A - B;
+    ELSE
+        A = A + B;
+    ENDIF
+
+    DOWHILE (A.LT.10)
+        A = A + 1;
+    ENDDO;
+
+    EQUIVALENCE (A, B), (R, TAB(3));
+END
